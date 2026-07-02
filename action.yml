@@ -9,6 +9,10 @@ inputs:
   target-org:
     description: Username or alias of the scratch org to delete. Not required if the default org is already set.
     required: false
+  step-summary:
+    description: Write a result section to the GitHub Actions job summary. Set to false to avoid collisions with a custom workflow summary.
+    required: false
+    default: 'true'
 
 runs:
   using: composite
@@ -17,6 +21,7 @@ runs:
       shell: bash
       env:
         TARGET_ORG: ${{ inputs.target-org }}
+        STEP_SUMMARY: ${{ inputs.step-summary }}
       run: |
         set -euo pipefail
 
@@ -34,10 +39,12 @@ runs:
         # Append a self-contained section to the job summary. The leading and
         # trailing blank lines keep this block cleanly separated from sections
         # added by other steps/actions, regardless of their order or count.
-        {
-          echo ""
-          echo "### 🗑️ Scratch org deleted"
-          echo ""
-          echo "- **Username:** \`${username:-default org}\`"
-          echo ""
-        } >> "$GITHUB_STEP_SUMMARY"
+        if [[ "$STEP_SUMMARY" == "true" ]]; then
+          {
+            echo ""
+            echo "### 🗑️ Scratch org deleted"
+            echo ""
+            echo "- **Username:** \`${username:-default org}\`"
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
+        fi

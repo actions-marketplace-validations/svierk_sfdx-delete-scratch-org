@@ -47,10 +47,11 @@ jobs:
 | Name         | Required | Default | Description                                                                  |
 | ------------ | -------- | ------- | ---------------------------------------------------------------------------- |
 | `target-org` | no       |         | Username or alias of the scratch org to delete. Not required if the default org is set. |
+| `step-summary` | no     | `true`  | Write a result section to the GitHub Actions [job summary](https://docs.github.com/en/actions/using-workflows/workflow-commands-for-github-actions#adding-a-job-summary). Set to `false` to avoid collisions with a custom workflow summary. |
 
 The action always runs with `--no-prompt`, so it never blocks the pipeline waiting for confirmation.
 
-On success the action logs a confirmation with the deleted org and adds an entry to the [GitHub Step Summary](https://docs.github.com/en/actions/using-workflows/workflow-commands-for-github-actions#adding-a-job-summary), so the cleanup result is visible directly in the run overview.
+On success the action logs a confirmation with the deleted org and, unless `step-summary` is set to `false`, adds an entry to the [GitHub Step Summary](https://docs.github.com/en/actions/using-workflows/workflow-commands-for-github-actions#adding-a-job-summary), so the cleanup result is visible directly in the run overview.
 
 ## References
 
